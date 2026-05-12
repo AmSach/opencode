@@ -734,7 +734,6 @@ function App(props: { onSnapshot?: () => Promise<string[]> }) {
           process.once("SIGCONT", () => {
             renderer.resume()
           })
-
           renderer.suspend()
           process.kill(0, "SIGTSTP")
         },
