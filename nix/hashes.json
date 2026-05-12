@@ -1,8 +1,8 @@
 {
   "nodeModules": {
-    "x86_64-linux": "sha256-Q9r1S15YL9LQK7DRhuOpw3Fxi24BPovEM995GZJayKw=",
-    "aarch64-linux": "sha256-C0rRTLnxxuuEkCBc3JZbkR66TUVwpcPFif3BU9GRAuA=",
-    "aarch64-darwin": "sha256-1HvalOO/pOkRlYH8CZ93psapt90C+pYzui1JCadBE1Q=",
-    "x86_64-darwin": "sha256-RrndyLWfhWm4mZ88XytFF2NI+ly8la550Z5LBN/g5u4="
+    "x86_64-linux": "sha256-/sMkYhJ8FKrnXSTK1jseO8VcMQW9UWlRHYjKYlM2qic=",
+    "aarch64-linux": "sha256-GxbcrhuXD4VBzx2aEs5+6qIplTh5NDY+xPnTiclp/eU=",
+    "aarch64-darwin": "sha256-yGq78J9r+0asMRZFgg7aa8S48uc6r41SYtXQojomwVQ=",
+    "x86_64-darwin": "sha256-Zb+RlJRZ2xkDTKXzvkJbJjk8s2sEkRPi+xvLL5I9xlA="
   }
 }
