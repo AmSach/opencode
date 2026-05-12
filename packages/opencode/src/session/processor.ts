@@ -393,8 +393,16 @@ export const layer: Layer.Layer<
 
           case "tool-result": {
             const toolCall = yield* readToolCall(value.toolCallId)
+
+            // Normalize output to handle both old AI SDK shape ({ output, metadata, title, attachments })
+            // and new AI SDK 6.x shape ({ type: 'text', value: string })
+            const rawOutput = value.output ?? {}
+            const normalizedText = rawOutput.output ?? rawOutput.value ?? (typeof rawOutput === 'string' ? rawOutput : JSON.stringify(rawOutput))
+            const normalizedMetadata = rawOutput.metadata ?? {}
+            const normalizedTitle = rawOutput.title ?? ''
+
             const toolAttachments: MessageV2.FilePart[] = (
-              Array.isArray(value.output.attachments) ? value.output.attachments : []
+              Array.isArray(rawOutput.attachments) ? rawOutput.attachments : []
             ).filter(
               (attachment: unknown): attachment is MessageV2.FilePart =>
                 isRecord(attachment) &&
@@ -410,11 +418,12 @@ export const layer: Layer.Layer<
             const omitted = normalized.filter(Exit.isFailure).length
             const attachments = normalized.filter(Exit.isSuccess).map((item) => item.value)
             const output = {
-              ...value.output,
               output:
                 omitted === 0
-                  ? value.output.output
-                  : `${value.output.output}\n\n[${omitted} image${omitted === 1 ? "" : "s"} omitted: could not be resized below the inline image size limit.]`,
+                  ? normalizedText
+                  : `${normalizedText}\n\n[${omitted} image${omitted === 1 ? "" : "s"} omitted: could not be resized below the inline image size limit.]`,
+              metadata: normalizedMetadata,
+              title: normalizedTitle,
               attachments: attachments?.length ? attachments : undefined,
             }
             // TODO(v2): Temporary dual-write while migrating session messages to v2 events.
